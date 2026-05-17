@@ -1,0 +1,6 @@
+{
+  "buildCommand": "bash build.sh",
+  "outputDirectory": "build/web",
+  "devCommand": "flutter run -d chrome",
+  "framework": null
+}
