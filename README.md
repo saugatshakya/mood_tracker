@@ -37,6 +37,10 @@ flutter run -d chrome
 flutter test
 ```
 
+## Live
+
+https://moodtracker-eight-rho.vercel.app
+
 ## Deployment
 
 ```bash
