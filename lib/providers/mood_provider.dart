@@ -36,32 +36,12 @@ class MoodProvider extends ChangeNotifier {
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString('mood_entries');
-    if (raw != null) {
-      final list = jsonDecode(raw) as List<dynamic>;
-      _entries = list
-          .map((e) => MoodEntry.fromJson(e as Map<String, dynamic>))
-          .toList();
-    }
-    _fillMissingDays();
-    await _save();
+    if (raw == null) return;
+    final list = jsonDecode(raw) as List<dynamic>;
+    _entries = list
+        .map((e) => MoodEntry.fromJson(e as Map<String, dynamic>))
+        .toList();
     notifyListeners();
-  }
-
-  void _fillMissingDays() {
-    final today = _now();
-    final moods = [Mood.happy, Mood.neutral, Mood.sad, Mood.happy, Mood.neutral, Mood.sad, Mood.happy];
-    for (int i = 6; i >= 0; i--) {
-      final date = DateTime(today.year, today.month, today.day - i);
-      final exists = _entries.any(
-        (e) =>
-            e.date.year == date.year &&
-            e.date.month == date.month &&
-            e.date.day == date.day,
-      );
-      if (!exists) {
-        _entries.add(MoodEntry(date: date, mood: moods[6 - i]));
-      }
-    }
   }
 
   Future<void> addEntry(Mood mood) async {

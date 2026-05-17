@@ -10,7 +10,7 @@ Log how you're feeling each day and see your week at a glance with a 7-day timel
 - **7-day timeline** — Horizontal scrollable view of your week with spin + glow tap animations
 - **Mood selector** — Large animated face with progress ring and bottom sheet picker
 - **Persistent data** — Entries stored in localStorage via SharedPreferences
-- **Demo data** — 7 days of sample moods seeded on first launch so the timeline is never empty
+- **Empty state** — Clean start with no pre-seeded data; all entries are your own
 
 ## Tech Stack
 
